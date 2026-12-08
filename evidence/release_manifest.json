@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-08T06:11:22.614248+00:00",
+  "purpose": "Allowlisted public source/evidence files; excludes this self-referential manifest, environments, caches and logs. No git repository or publication is created by this manifest.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 83,
+      "sha256": "bd266318266becfe46120d59a9481ca4dec2ef244e170dd6ea4f80e1010b2176"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1079,
+      "sha256": "dde24fd46decacbe4674148250a2b4ce63645899537337fc70b1ae8a4ad0e263"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10990,
+      "sha256": "21e9e7d492e3dda3ee11f993233b98ca76c7e1c04032346215742ae609c692e8"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 5832,
+      "sha256": "4beaf1e8c939a0eab29f8eaf01b55d569ecf5c8213e220fa78a27ae3827e0d2d"
+    },
+    {
+      "path": "artifacts/manifest.json",
+      "bytes": 200,
+      "sha256": "b7e3b788b2f0337b413545fb5bf3c7b52df5240646ac6864fb0be5fde256ca8e"
+    },
+    {
+      "path": "artifacts/v1.json",
+      "bytes": 850,
+      "sha256": "7864038b80170a2208c8510723b73bc49da1e30cd24f2e43a2e3683a14d44903"
+    },
+    {
+      "path": "artifacts/v2.json",
+      "bytes": 833,
+      "sha256": "45c123a9109ca1cad0c5250c2480abebfcb3758ac2b48213153bd070670a112a"
+    },
+    {
+      "path": "evidence/http_latency.json",
+      "bytes": 5754,
+      "sha256": "d8ce55525b283a6468615f81c4090ae30a6a2963f13ba9a356b5feba30f0fd0a"
+    },
+    {
+      "path": "evidence/quality.json",
+      "bytes": 1809,
+      "sha256": "245f42f29fa6d56c78831b1c55569f2808e3cc1f3fc10c740a90511ee741ffaf"
+    },
+    {
+      "path": "evidence/sdk_references.json",
+      "bytes": 893,
+      "sha256": "74ecb9c44c341e56a6407ae9d0fcb9e8a8289b5eb6dd788b67282500475a2443"
+    },
+    {
+      "path": "evidence/test_results.json",
+      "bytes": 3756,
+      "sha256": "9f55e022f14b4361f4ba7a698c1a768489d321731e1bdddbbf66dc6abafbc4c8"
+    },
+    {
+      "path": "modelport/__init__.py",
+      "bytes": 94,
+      "sha256": "4c413a550cb397337c1b55eb446df8256b35ac88dabb77d3e2275a925dc4619c"
+    },
+    {
+      "path": "modelport/__main__.py",
+      "bytes": 604,
+      "sha256": "209a8ff003c58177656bc40058d32cdf9fa8f7f9e4f396c458e8e0f07caf19e3"
+    },
+    {
+      "path": "modelport/api.py",
+      "bytes": 4775,
+      "sha256": "d43d03c749e1b0fc67c75b294a407a4560445f2956a624f8ecf5a6032247d32f"
+    },
+    {
+      "path": "modelport/benchmark.py",
+      "bytes": 5782,
+      "sha256": "79def9a545ba0b15f322a7ad06ebcf9f23f920ec7e50d552fbebf7479c41d2b8"
+    },
+    {
+      "path": "modelport/engine.py",
+      "bytes": 5384,
+      "sha256": "604ab3c7d2ba11633c47f9d667dfaffc33faf50ec50935f7752bad63d7d5d124"
+    },
+    {
+      "path": "modelport/mcp_server.py",
+      "bytes": 1439,
+      "sha256": "86bad804f3220e2c819efe4b9c17bb38433e8f4aaf95e89f1bc2d633d60bd643"
+    },
+    {
+      "path": "modelport/schemas.py",
+      "bytes": 1745,
+      "sha256": "6bda3985dcd33ac0281c35ca72dda3dad566a8e8afef2d7ec3270bca1df21de9"
+    },
+    {
+      "path": "modelport/static/app.js",
+      "bytes": 8636,
+      "sha256": "870e02ae591f37c9fb98c7ac0498d4af6e9796022bdc7f8f2ccae75ecba404c6"
+    },
+    {
+      "path": "modelport/static/index.html",
+      "bytes": 6715,
+      "sha256": "2a18413b87c8df620997d2281e96b5c24a866608122239a950fb1184e676d06d"
+    },
+    {
+      "path": "modelport/static/style.css",
+      "bytes": 9156,
+      "sha256": "f29b061c3a883d2c3501c0ab46af14b9da03a07405620c2eb8223d2126498b93"
+    },
+    {
+      "path": "modelport/train.py",
+      "bytes": 5994,
+      "sha256": "69779371d80bc1e44e1c3389a1120cc1ef2ff8712e7a81569a1b5f701c7d833f"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 239,
+      "sha256": "cee0992d509c7b8919028aa3a7ec91a21dfc524c0ea8dc228054d201afb9a848"
+    },
+    {
+      "path": "requirements.in",
+      "bytes": 92,
+      "sha256": "92984ed849ba6e4c390d9bc7c36b6e6a4791e1c39610906b89e5e587f0730ca9"
+    },
+    {
+      "path": "requirements.lock",
+      "bytes": 803,
+      "sha256": "df28384fb798cfb47fefb73ba8e07f9a853394ef53409eeddda5a2bbb5faf52e"
+    },
+    {
+      "path": "tests/test_contract.py",
+      "bytes": 13659,
+      "sha256": "d2e23786795559fd585c0fb4ca9e2f4e55b50647d6a0e7fcbc6fd25b89e1300e"
+    },
+    {
+      "path": "tests/test_mcp.py",
+      "bytes": 2325,
+      "sha256": "d5bc28d409e1808a05c2fe1269afc0d4770613c503385e32f9d060017911b743"
+    },
+    {
+      "path": "tests/test_streaming.py",
+      "bytes": 1822,
+      "sha256": "891b08df55c82e3c3924ec5e952a0a493f35b3c1fe42c3438bfbba4e4e2ad9e3"
+    }
+  ]
+}
