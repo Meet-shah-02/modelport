@@ -1,0 +1,39 @@
+{
+  "coefficients": [
+    -0.727218773058377,
+    0.3043247469870448,
+    0.9318981503240354,
+    -0.7950825444584172,
+    0.439732929005161
+  ],
+  "dataset_sha256": "b252530d353d1c6715bc25089c6eb4debe386b2b509875444970eeef01de141a",
+  "feature_order": [
+    "tenure_months",
+    "monthly_spend",
+    "support_tickets",
+    "usage_minutes",
+    "contract_monthly"
+  ],
+  "intercept": -0.36266501137072826,
+  "mean": [
+    59.692083333333336,
+    154.96188749999993,
+    5.569375,
+    2549.258147916669,
+    0.5
+  ],
+  "model_type": "standardized_logistic_regression",
+  "scale": [
+    34.52091425005606,
+    82.6053354961855,
+    3.4246927515776733,
+    1430.3310451607886,
+    0.5
+  ],
+  "schema_version": 1,
+  "task": "synthetic_churn",
+  "threshold": 0.5,
+  "training_rows": 4800,
+  "training_seed": 20261208,
+  "version": "v2"
+}
