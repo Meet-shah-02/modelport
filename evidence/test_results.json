@@ -1,0 +1,82 @@
+{
+  "recorded_at_utc": "2026-12-08T06:11:22.614248+00:00",
+  "test_command": ".venv/bin/python -m pytest -q",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 92,
+    "failed": 0,
+    "duration_seconds": 1.16
+  },
+  "coverage_summary": [
+    "90 parameterized core/API/input/artifact contract cases",
+    "Actual official MCP SDK client over stdio to a server subprocess",
+    "Both model versions and JSON/scikit-learn probability parity",
+    "Host and Origin controls, streamed body limits, nonfinite and invalid types",
+    "Malformed, duplicate-key, oversized and tampered JSON artifacts; symlink rejection",
+    "ASGI request-body EOF does not fabricate a disconnect or cancel streaming responses"
+  ],
+  "dependency_check": {
+    "command": ".venv/bin/python -m pip check",
+    "exit_code": 0,
+    "result": "No broken requirements found.",
+    "not_a_vulnerability_audit": true
+  },
+  "reproduction_check": {
+    "command": ".venv/bin/python -m modelport.train",
+    "successful_runs": 2,
+    "release_files_byte_identical_on_second_run": true,
+    "reason": "Training uses write-once release files; a byte difference fails rather than overwrites.",
+    "max_probability_delta_vs_sklearn": 4.996514313404532e-11
+  },
+  "http_benchmark": {
+    "command": ".venv/bin/python -m modelport.benchmark",
+    "executed_by": "Independent parent runner with localhost listener permissions",
+    "exit_code": 0,
+    "measured_requests": 200,
+    "warmup_requests": 20,
+    "report": "evidence/http_latency.json",
+    "static_assets_verified": [
+      {
+        "route": "/",
+        "bytes": 6715,
+        "content_length": 6715,
+        "sha256": "2a18413b87c8df620997d2281e96b5c24a866608122239a950fb1184e676d06d",
+        "exact_release_bytes": true
+      },
+      {
+        "route": "/static/app.js",
+        "bytes": 8636,
+        "content_length": 8636,
+        "sha256": "870e02ae591f37c9fb98c7ac0498d4af6e9796022bdc7f8f2ccae75ecba404c6",
+        "exact_release_bytes": true
+      },
+      {
+        "route": "/static/style.css",
+        "bytes": 9156,
+        "content_length": 9156,
+        "sha256": "f29b061c3a883d2c3501c0ab46af14b9da03a07405620c2eb8223d2126498b93",
+        "exact_release_bytes": true
+      }
+    ],
+    "total_http_requests": 223,
+    "request_count_basis": "200 measured predictions +20 warmup predictions +3 static GETs, excluding readiness polling."
+  },
+  "visual_review": "Not yet independently browser-reviewed at implementation handoff; static JavaScript syntax and mocked interaction contract checks passed separately.",
+  "limitations": "Passing tests cover the stated local synthetic prototype; no production, security-certification, throughput or real-customer claim.",
+  "regression_history": {
+    "prior_snapshot_tests": 91,
+    "prior_limitation": "The earlier unit/JSON/MCP suite did not cover complete static-file delivery over actual HTTP. Root detected HTML/JS/CSS Content-Length mismatches before publication.",
+    "root_cause": "Buffered request wrapper fabricated http.disconnect after request-body EOF, cancelling streaming FileResponse delivery.",
+    "fix": "Forward subsequent receive calls to the actual ASGI server.",
+    "regressions": [
+      "tests/test_streaming.py deterministic concurrent-disconnect-watcher contract",
+      "modelport.benchmark actual HTML/JS/CSS byte-for-byte, Content-Length, MIME and header checks"
+    ],
+    "status": "Fixed;92tests passed and fresh actual HTTP benchmark passed."
+  },
+  "additional_manual_check": {
+    "case": "Non-regular FIFO artifact",
+    "result": "PASS: rejected with ArtifactError before read",
+    "reason": "Artifact loader now explicitly checks path.is_file; addresses regular-file documentation and prevents FIFO startup blocking."
+  }
+}

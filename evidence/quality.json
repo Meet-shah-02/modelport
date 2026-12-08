@@ -1,0 +1,57 @@
+{
+  "constant_training_prior_baseline": {
+    "accuracy": 0.5633333333333334,
+    "log_loss": 0.6851034556790305,
+    "probability": 0.43645833333333334,
+    "roc_auc": 0.5
+  },
+  "data_source": "Generated from the published probability rule; no customer or personal data.",
+  "dataset_rows": 6000,
+  "dataset_sha256": "b252530d353d1c6715bc25089c6eb4debe386b2b509875444970eeef01de141a",
+  "dependency_versions": {
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1"
+  },
+  "limitations": [
+    "Synthetic held-out performance does not predict real-world churn accuracy.",
+    "No production usage, customer impact, LLM behavior or generalization claim.",
+    "Two predefined training configurations; the held-out set is not used for fitting."
+  ],
+  "manifest": {
+    "models": {
+      "v1": "7864038b80170a2208c8510723b73bc49da1e30cd24f2e43a2e3683a14d44903",
+      "v2": "45c123a9109ca1cad0c5250c2480abebfcb3758ac2b48213153bd070670a112a"
+    },
+    "schema_version": 1
+  },
+  "models": {
+    "v1": {
+      "accuracy": 0.7466666666666667,
+      "brier_score": 0.1733878258063308,
+      "log_loss": 0.5204174746815863,
+      "max_json_vs_sklearn_probability_delta": 4.996514313404532e-11,
+      "regularization_C": 0.05,
+      "roc_auc": 0.8158679253805501,
+      "training_rows": 1200
+    },
+    "v2": {
+      "accuracy": 0.7425,
+      "brier_score": 0.17311835477569007,
+      "log_loss": 0.5189615707068685,
+      "max_json_vs_sklearn_probability_delta": 4.996481006713793e-11,
+      "regularization_C": 1.0,
+      "roc_auc": 0.8154839875333123,
+      "training_rows": 4800
+    }
+  },
+  "seed": 20261208,
+  "split": {
+    "heldout_rows": 1200,
+    "no_heldout_training": true,
+    "random_state": 42,
+    "stratified": true,
+    "test_fraction": 0.2,
+    "train_rows": 4800
+  },
+  "task": "synthetic_churn"
+}

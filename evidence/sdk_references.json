@@ -1,0 +1,22 @@
+{
+  "checked_local_date": "2026-12-08",
+  "packages": {
+    "mcp": "2.3.0",
+    "fastapi": "0.165.2",
+    "uvicorn": "0.56.0",
+    "scikit-learn": "1.9.1",
+    "httpx": "0.29.0",
+    "pytest": "9.2.0"
+  },
+  "official_references": [
+    "https://github.com/modelcontextprotocol/python-sdk",
+    "https://py.sdk.modelcontextprotocol.io/get-started/",
+    "https://py.sdk.modelcontextprotocol.io/api/mcp/server/",
+    "https://py.sdk.modelcontextprotocol.io/api/mcp/client/stdio/",
+    "https://fastapi.tiangolo.com/tutorial/body/",
+    "https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+  ],
+  "registry": "https://pypi.org/simple",
+  "metadata_verification": "Direct versions resolved from each official pypi.org JSON package endpoint before installation.",
+  "runtime_identity_note": "Official MCP v2 server/client APIs are tested, not v1 compatibility shims."
+}
