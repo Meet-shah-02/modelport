@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Explore versioned model inference with a local, synthetic-data demo.">
+  <title>ModelPort · Inference playground</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="ModelPort home"><span class="brand-mark" aria-hidden="true">m</span>ModelPort<span class="brand-dot">.</span></a>
+      <span class="api-status" id="api-status" role="status">Checking local API</span>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">VERSIONED INFERENCE / LOCAL DEMO</p>
+        <h1 id="page-title">Small model.<br><span>A clear path to prediction.</span></h1>
+        <p class="intro-copy">Explore a synthetic churn classifier. Change an input, run a version, and inspect the model artifact behind the result.</p>
+        <div class="demo-note"><span aria-hidden="true">↳</span><p><strong>Synthetic data only.</strong> A portfolio engineering demo using fictional examples. No real customers, customer outcomes or business recommendations.</p></div>
+      </section>
+      <div class="workspace">
+        <section class="panel input-panel" aria-labelledby="input-title">
+          <div class="section-heading"><div><p class="eyebrow">01 / INPUT</p><h2 id="input-title">Build a scenario</h2></div><span class="small-badge">1 instance</span></div>
+          <form id="prediction-form">
+            <div class="field full-width"><label for="model-version">Model version</label><select id="model-version" name="model_version"><option value="v1">v1 · Model version 1</option><option value="v2">v2 · Model version 2</option></select></div>
+            <div class="field-grid">
+              <div class="field"><label for="tenure-months">Tenure <span>months</span></label><input id="tenure-months" name="tenure_months" type="number" min="0" max="120" step="1" value="8" required><small>0–120 months</small></div>
+              <div class="field"><label for="monthly-spend">Monthly spend <span>units</span></label><input id="monthly-spend" name="monthly_spend" type="number" min="0" max="500" step="any" value="79" required><small>0–500 synthetic units</small></div>
+              <div class="field"><label for="support-tickets">Support tickets</label><input id="support-tickets" name="support_tickets" type="number" min="0" max="20" step="1" value="4" required><small>0–20 tickets</small></div>
+              <div class="field"><label for="usage-minutes">Usage <span>minutes</span></label><input id="usage-minutes" name="usage_minutes" type="number" min="0" max="10000" step="any" value="620" required><small>0–10,000 minutes</small></div>
+            </div>
+            <div class="field full-width"><label for="contract-monthly">Contract type</label><select id="contract-monthly" name="contract_monthly"><option value="true">Monthly contract</option><option value="false">Other contract</option></select></div>
+            <div class="actions"><button class="button primary" id="predict-button" type="submit">Run prediction <span aria-hidden="true">↗</span></button><button class="button secondary" id="compare-button" type="button">Compare v1 + v2</button></div>
+            <p class="input-hint">Comparison sends the same scenario to both versions.</p>
+          </form>
+          <noscript><p class="error">Enable JavaScript to use the local inference API.</p></noscript>
+        </section>
+        <section class="panel output-panel" aria-labelledby="output-title" aria-busy="false" id="output-panel">
+          <div class="section-heading"><div><p class="eyebrow">02 / OUTPUT</p><h2 id="output-title">See the prediction</h2></div><span class="small-badge">POST /v1/predict</span></div>
+          <p class="result-message" id="result-message" role="status" aria-live="polite">Ready when you are. Run a prediction to see its score and fingerprint.</p>
+          <div class="result-grid">
+            <article class="result-card" id="card-v1" aria-labelledby="title-v1"><div class="card-heading"><h3 id="title-v1">Version v1</h3><span class="result-label" id="label-v1">Awaiting run</span></div><p class="probability" id="probability-v1">—<span class="probability-unit">%</span></p><p class="metric-caption">Predicted churn probability</p><progress id="progress-v1" max="1" value="0" aria-label="Version v1 predicted churn probability"></progress><div class="fingerprint"><p>ARTIFACT SHA-256</p><code id="hash-v1">Available after inference</code></div></article>
+            <article class="result-card" id="card-v2" aria-labelledby="title-v2"><div class="card-heading"><h3 id="title-v2">Version v2</h3><span class="result-label" id="label-v2">Awaiting run</span></div><p class="probability" id="probability-v2">—<span class="probability-unit">%</span></p><p class="metric-caption">Predicted churn probability</p><progress id="progress-v2" max="1" value="0" aria-label="Version v2 predicted churn probability"></progress><div class="fingerprint"><p>ARTIFACT SHA-256</p><code id="hash-v2">Available after inference</code></div></article>
+          </div>
+          <p class="output-note">A score describes this model’s output for a fictional example. It does not measure model accuracy or establish a real-world risk.</p>
+          <details class="model-details"><summary>Inspect model metadata</summary><p class="metadata-hint">Read the model card for the currently selected version.</p><button class="button metadata-button" type="button" id="metadata-button">Load selected model card</button><pre id="model-metadata" tabindex="0">Model metadata has not been requested.</pre></details>
+        </section>
+      </div>
+      <section class="flow-strip" aria-label="Inference flow"><div><span>01</span><p>Validate the input</p></div><span class="flow-arrow" aria-hidden="true">→</span><div><span>02</span><p>Choose a model version</p></div><span class="flow-arrow" aria-hidden="true">→</span><div><span>03</span><p>Return a traceable result</p></div></section>
+    </main>
+    <footer><p>ModelPort <span> / </span> A local model-serving playground</p><p>Fictional scenarios. Reproducible artifacts.</p></footer>
+  </div>
+</body>
+</html>
